@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Important Question 👀</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  text-align: center;
+  overflow: hidden;
+}
+
+h1 {
+  font-size: 24px;
+  padding: 20px;
+}
+
+.buttons {
+  margin-top: 20px;
+  position: relative;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#yes {
+  background-color: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background-color: #444;
+  color: white;
+  position: absolute;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="question">Can we skip Valentine’s this year?</h1>
+
+<div class="buttons">
+  <button id="yes">Yes</button>
+  <button id="no">No</button>
+</div>
+
+<script>
+const questions = [
+  "Can we skip Valentine’s this year?",
+  "Should we just pretend it's a normal day?",
+  "What if we did something sweet instead?",
+  "Will you go on a baking date with me this Valentine’s? 🍰💘"
+];
+
+let currentQuestion = 0;
+const questionText = document.getElementById("question");
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+
+yesBtn.addEventListener("click", () => {
+  currentQuestion++;
+  if (currentQuestion < questions.length) {
+    questionText.textContent = questions[currentQuestion];
+    yesBtn.style.transform = scale(${1 + currentQuestion * 0.3});
+  } else {
+    questionText.textContent = "YAYYY 😭 Get ready to bake with me 💕";
+    document.querySelector(".buttons").style.display = "none";
+  }
+});
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("click", moveNoButton);
+
+function moveNoButton() {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+</script>
+
+</body>
+</html>
